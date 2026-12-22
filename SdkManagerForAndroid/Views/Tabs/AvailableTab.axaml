@@ -1,0 +1,27 @@
+<!-- Packages that can be installed, with stable-only and hide-installed filters -->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:SdkManagerForAndroid.ViewModels"
+             x:Class="SdkManagerForAndroid.Views.Tabs.AvailableTab"
+             x:DataType="vm:MainWindowViewModel">
+    <Grid RowDefinitions="Auto, Auto, *">
+        <StackPanel Grid.Row="0" Spacing="4">
+            <TextBlock Text="Available Packages" Classes="page-title"/>
+            <TextBlock Text="Find and install SDK platforms, system images and build tools." Foreground="{DynamicResource ThemeTextSecondaryBrush}" FontSize="12" TextWrapping="Wrap"/>
+        </StackPanel>
+
+        <Grid Grid.Row="1" ColumnDefinitions="*, Auto, Auto" ColumnSpacing="12" Margin="0,12,0,8">
+            <TextBox x:Name="AvailableSearch" Classes="clearButton" Text="{Binding SearchText}" HorizontalAlignment="Stretch" PlaceholderText="Search available…" Height="34" VerticalContentAlignment="Center" AutomationProperties.Name="Search available…"/>
+            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="16" VerticalAlignment="Center">
+                <CheckBox Content="Stable only" IsChecked="{Binding AvailableStableOnly}" Foreground="{DynamicResource ThemeTextSecondaryBrush}" FontSize="12" ToolTip.Tip="Hide canary, beta and preview packages"/>
+                <CheckBox Content="Hide installed" IsChecked="{Binding AvailableHideInstalled}" Foreground="{DynamicResource ThemeTextSecondaryBrush}" FontSize="12"/>
+            </StackPanel>
+            <Button Grid.Column="2" Content="{Binding InstallSelectedText}" Command="{Binding InstallSelectedCommand}" IsVisible="{Binding HasSelectedAvailable}" Classes="gradient-btn" VerticalAlignment="Center"/>
+        </Grid>
+
+        <Panel Grid.Row="2">
+            <ItemsControl Classes="virtual-list" ItemsSource="{Binding AvailableEntries}"/>
+            <TextBlock IsVisible="{Binding ShowAvailableEmpty}" Text="{Binding AvailableEmptyText}" Classes="empty-state"/>
+        </Panel>
+    </Grid>
+</UserControl>

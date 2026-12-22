@@ -1,0 +1,29 @@
+<!-- Output of the SDK tools -->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:SdkManagerForAndroid.ViewModels"
+             x:Class="SdkManagerForAndroid.Views.Tabs.LogsTab"
+             x:DataType="vm:MainWindowViewModel">
+    <Grid RowDefinitions="Auto, *">
+        <Grid Grid.Row="0" ColumnDefinitions="*, Auto" Margin="0,0,0,12">
+            <StackPanel Grid.Column="0" Spacing="4">
+                <TextBlock Text="Terminal Logs" Classes="page-title"/>
+                <TextBlock Text="View commands, progress and errors from the SDK tools." Foreground="{DynamicResource ThemeTextSecondaryBrush}" FontSize="12"/>
+            </StackPanel>
+            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                <Button Content="Copy Log" Command="{Binding CopyLogCommand}" Classes="primary-btn"/>
+                <Button Content="Clear Log" Command="{Binding ClearLogCommand}" Classes="primary-btn"/>
+            </StackPanel>
+        </Grid>
+        <Border Grid.Row="1" Background="{DynamicResource ThemeInsetBrush}" BorderBrush="{DynamicResource ThemeSidebarBorderBrush}" BorderThickness="1" CornerRadius="8" Padding="14">
+            <ItemsControl x:Name="LogList" Classes="virtual-list" ItemsSource="{Binding LogEntries}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate DataType="vm:LogLine">
+                        <SelectableTextBlock Text="{Binding Text}" Foreground="{Binding Kind, Converter={x:Static vm:PaletteConverter.LogLine}}" TextWrapping="Wrap"
+                                             FontFamily="Consolas, Cascadia Code, Courier New, monospace" FontSize="12" MinHeight="16" Margin="0,0,12,1"/>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </Border>
+    </Grid>
+</UserControl>

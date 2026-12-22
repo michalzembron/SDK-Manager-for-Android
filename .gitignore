@@ -1,37 +1,30 @@
-# ==========================================
-# .NET / MSBuild / Environment (Rider & VS)
-# ==========================================
-*.suo
+bin/
+obj/
+publish/
 *.user
-*.sln.docstates
+*.suo
 .vs/
-[Dd]ebug/
-[Rr]elease/
-x64/
-[Bb]in/
-[Oo]bj/
+.idea/
+.vscode/
+TestResults/
+*.DotSettings.user
+artifacts/
 *.log
 *.binlog
-*.tmp
-project.lock.json
-
-# Tools and tests
-[Tt]est[Rr]esult*/
-BenchmarkDotNet.Artifacts/
-
-# JetBrains Rider
-.idea/
-*.sln.DotSettings.user
-_ReSharper*/
-
-# VS Code
-.vscode/
-
-# ==========================================
-# System (Windows / Mac)
-# ==========================================
+*.nupkg
+*.snupkg
+*.pfx
+*.p12
+*.key
+*.pem
+.env
+.env.*
+!.env.example
+*.pubxml
+*.pubxml.user
+.claude/
+.codex/
+CLAUDE.local.md
+AGENTS.md
 Thumbs.db
-ehthumbs.db
 Desktop.ini
-$RECYCLE.BIN/
-.DS_Store
