@@ -1,0 +1,55 @@
+<!-- Shown instead of the package tabs until the SDK folder has command-line tools -->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:SdkManagerForAndroid.ViewModels"
+             x:Class="SdkManagerForAndroid.Views.Tabs.SetupScreen"
+             x:DataType="vm:MainWindowViewModel">
+    <ScrollViewer>
+        <Border Classes="card" HorizontalAlignment="Center" VerticalAlignment="Center" Width="550" Padding="32">
+            <StackPanel Spacing="16">
+                <!-- Icon & Header -->
+                <StackPanel Spacing="12" HorizontalAlignment="Center">
+                    <Border Width="64" Height="64" CornerRadius="32" Background="{DynamicResource AccentSoftBrush}" HorizontalAlignment="Center">
+                        <Path Data="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM19 18H6c-2.21 0-4-1.79-4-4 0-2.05 1.53-3.76 3.56-3.97l1.07-.11.5-.95C8.08 7.14 9.94 6 12 6c2.62 0 4.88 1.86 5.39 4.43l.3 1.5 1.53.11c1.56.1 2.78 1.41 2.78 2.96 0 1.65-1.35 3-3 3z"
+                              Fill="{DynamicResource AccentBrush}" Width="32" Height="32" Stretch="Uniform" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                    </Border>
+                    <TextBlock Text="Android SDK Setup Required" Classes="page-title" HorizontalAlignment="Center"/>
+                    <TextBlock Text="To manage SDK packages, you need the Android Command-line Tools." Foreground="{DynamicResource ThemeTextSecondaryBrush}" FontSize="13" TextAlignment="Center"/>
+                </StackPanel>
+
+                <!-- Path Display -->
+                <StackPanel Spacing="8">
+                    <TextBlock Text="SDK folder" Foreground="{DynamicResource ThemeTextSecondaryBrush}" FontSize="12" FontWeight="SemiBold"/>
+                    <Border Background="{DynamicResource ThemeSidebarBackgroundBrush}" BorderBrush="{DynamicResource ThemeCardBorderBrush}" BorderThickness="1" CornerRadius="6" Padding="12,10">
+                        <Grid ColumnDefinitions="*, Auto">
+                            <TextBlock Grid.Column="0" Text="{Binding SdkPath}" ToolTip.Tip="{Binding SdkPath}" Foreground="{DynamicResource ThemeTextPrimaryBrush}" FontSize="13" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                            <Button Grid.Column="1" Content="Choose Folder…" Command="{Binding BrowseSdkFolderCommand}" Classes="primary-btn" Margin="12,0,0,0"/>
+                        </Grid>
+                    </Border>
+                </StackPanel>
+
+                <!-- Info/Explanation -->
+                <Border Background="{DynamicResource AccentSoftBrush}" BorderBrush="{DynamicResource AccentLineBrush}" BorderThickness="1" CornerRadius="6" Padding="12">
+                    <Grid ColumnDefinitions="Auto, *">
+                        <Path Grid.Column="0" Data="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"
+                              Fill="{DynamicResource AccentBrush}" Width="16" Height="16" Stretch="Uniform" VerticalAlignment="Top" Margin="0,2,0,0"/>
+                        <StackPanel Grid.Column="1" Margin="10,0,0,0" Spacing="4">
+                            <TextBlock Text="What will be installed?" Foreground="{DynamicResource ThemeTextPrimaryBrush}" FontSize="12" FontWeight="SemiBold"/>
+                            <TextBlock Text="{Binding SetupToolsDescription}"
+                                       Foreground="{DynamicResource ThemeTextSecondaryBrush}" FontSize="12" TextWrapping="Wrap"/>
+                            <TextBlock Text="sdkmanager needs Java. No system-wide environment variables are required to run this app."
+                                       Foreground="{DynamicResource ThemeTextMutedBrush}" FontSize="12" TextWrapping="Wrap" Margin="0,4,0,0"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <!-- Actions -->
+                <StackPanel Spacing="8">
+                    <Button Content="Download &amp; Install SDK Tools" Command="{Binding SetupSdkToolsCommand}" Classes="gradient-btn" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Height="42" VerticalContentAlignment="Center"/>
+                    <Button Content="Find an Existing SDK" Command="{Binding AutoDetectSdkCommand}" Classes="primary-btn" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Height="38" VerticalContentAlignment="Center"
+                            ToolTip.Tip="Search standard environment variables and Android Studio and Unity folders"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+    </ScrollViewer>
+</UserControl>

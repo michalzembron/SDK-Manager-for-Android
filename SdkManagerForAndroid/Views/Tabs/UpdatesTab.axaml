@@ -1,0 +1,23 @@
+<!-- Installed packages that have a newer version -->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:SdkManagerForAndroid.ViewModels"
+             x:Class="SdkManagerForAndroid.Views.Tabs.UpdatesTab"
+             x:DataType="vm:MainWindowViewModel">
+    <Grid RowDefinitions="Auto, Auto, *">
+        <StackPanel Grid.Row="0" Spacing="4">
+            <TextBlock Text="Updates" Classes="page-title"/>
+            <TextBlock Text="Keep your SDK tools and platforms up to date." Foreground="{DynamicResource ThemeTextSecondaryBrush}" FontSize="12" TextWrapping="Wrap"/>
+        </StackPanel>
+
+        <Grid Grid.Row="1" ColumnDefinitions="*, Auto" ColumnSpacing="12" Margin="0,12,0,8">
+            <TextBox x:Name="UpdatesSearch" Classes="clearButton" Text="{Binding SearchText}" HorizontalAlignment="Stretch" PlaceholderText="Search updates…" Height="34" VerticalContentAlignment="Center" AutomationProperties.Name="Search updates…"/>
+            <Button Grid.Column="1" Content="Update All" Command="{Binding UpdateAllCommand}" Classes="gradient-btn" VerticalAlignment="Center"/>
+        </Grid>
+
+        <Panel Grid.Row="2">
+            <ItemsControl Classes="virtual-list" ItemsSource="{Binding UpdateEntries}"/>
+            <TextBlock IsVisible="{Binding ShowUpdatesEmpty}" Text="{Binding UpdatesEmptyText}" Classes="empty-state"/>
+        </Panel>
+    </Grid>
+</UserControl>

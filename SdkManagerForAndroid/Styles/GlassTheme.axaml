@@ -1,0 +1,404 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- Dark glass surfaces over the window gradients. -->
+    <Styles.Resources>
+        <ResourceDictionary>
+            <SolidColorBrush x:Key="ThemeSidebarBorderBrush" Color="#32FFFFFF"/>
+            <SolidColorBrush x:Key="ThemeCardBorderBrush" Color="#29FFFFFF"/>
+            <SolidColorBrush x:Key="ThemeCardHeaderBrush" Color="#18FFFFFF"/>
+            <SolidColorBrush x:Key="ThemeTextPrimaryBrush" Color="#F6F6F8"/>
+            <SolidColorBrush x:Key="ThemeTextSecondaryBrush" Color="#E1E4E6"/>
+            <SolidColorBrush x:Key="ThemeTextMutedBrush" Color="#C1C9CC"/>
+
+            <LinearGradientBrush x:Key="ThemeBackgroundBrush" StartPoint="0%,0%" EndPoint="65%,100%">
+                <GradientStop Color="{DynamicResource WallStart}" Offset="0"/>
+                <GradientStop Color="{DynamicResource WallEnd}" Offset="1"/>
+            </LinearGradientBrush>
+            <RadialGradientBrush x:Key="SideGlow" Center="2%,25%" GradientOrigin="2%,25%" RadiusX="48%" RadiusY="68%">
+                <GradientStop Color="{DynamicResource Tint}" Offset="0"/>
+                <GradientStop Color="{DynamicResource TintFade}" Offset="1"/>
+            </RadialGradientBrush>
+            <RadialGradientBrush x:Key="TopGlow" Center="86%,0%" GradientOrigin="86%,0%" RadiusX="50%" RadiusY="60%">
+                <GradientStop Color="{DynamicResource Glow}" Offset="0"/>
+                <GradientStop Color="{DynamicResource GlowFade}" Offset="1"/>
+            </RadialGradientBrush>
+            <RadialGradientBrush x:Key="BottomGlow" Center="95%,96%" GradientOrigin="95%,96%" RadiusX="46%" RadiusY="62%">
+                <GradientStop Color="{DynamicResource Glow}" Offset="0"/>
+                <GradientStop Color="{DynamicResource GlowFade}" Offset="1"/>
+            </RadialGradientBrush>
+            <LinearGradientBrush x:Key="AccentGradient" StartPoint="0%,0%" EndPoint="100%,100%">
+                <GradientStop Color="{DynamicResource SystemAccentColorLight2}" Offset="0"/>
+                <GradientStop Color="{DynamicResource SystemAccentColor}" Offset="1"/>
+            </LinearGradientBrush>
+
+            <SolidColorBrush x:Key="SystemControlHighlightAccentBrush" Color="{DynamicResource SystemAccentColor}"/>
+            <SolidColorBrush x:Key="FocusVisualOuterBrush" Color="{DynamicResource SystemAccentColor}"/>
+            <SolidColorBrush x:Key="FocusVisualInnerBrush" Color="{DynamicResource SystemAccentColorLight3}"/>
+            <SolidColorBrush x:Key="CaptionButtonBackgroundPointerOver" Color="#18FFFFFF"/>
+            <SolidColorBrush x:Key="CaptionButtonBackgroundPressed" Color="#29FFFFFF"/>
+            <SolidColorBrush x:Key="CaptionButtonForeground" Color="#E1E4E6"/>
+            <SolidColorBrush x:Key="CaptionButtonForegroundPointerOver" Color="#F6F6F8"/>
+            <SolidColorBrush x:Key="CaptionButtonForegroundPressed" Color="{DynamicResource SystemAccentColorLight3}"/>
+            <SolidColorBrush x:Key="SystemControlHighlightListLowBrush" Color="#18FFFFFF"/>
+            <SolidColorBrush x:Key="SystemControlBackgroundListLowBrush" Color="#18FFFFFF"/>
+        </ResourceDictionary>
+    </Styles.Resources>
+
+    <!-- ==== HIDE EXCLUSIVE FULLSCREEN BUTTON ==== -->
+    <Style Selector="Button#PART_FullScreenButton">
+        <Setter Property="IsVisible" Value="False"/>
+    </Style>
+
+    <!-- ==== CAPTION BUTTONS HOVER STYLING ==== -->
+    <Style Selector="Button#PART_MinimizeButton:pointerover">
+        <Setter Property="Background" Value="#18FFFFFF"/>
+    </Style>
+    <Style Selector="Button#PART_MaximizeButton:pointerover">
+        <Setter Property="Background" Value="#18FFFFFF"/>
+    </Style>
+    <Style Selector="Button#PART_CloseButton:pointerover">
+        <Setter Property="Background" Value="#E53935"/>
+        <Setter Property="Foreground" Value="#FFFFFF"/>
+    </Style>
+
+    <!-- ==== SIDEBAR BUTTON STYLE ==== -->
+    <Style Selector="Button.sidebar-btn">
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="Padding" Value="0"/>
+        <Setter Property="Margin" Value="0"/>
+        <Setter Property="HorizontalAlignment" Value="Stretch"/>
+        <Setter Property="HorizontalContentAlignment" Value="Left"/>
+        <Setter Property="VerticalContentAlignment" Value="Center"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border Name="Root" Background="Transparent" BorderBrush="Transparent" BorderThickness="1" CornerRadius="8" Padding="12,12">
+                    <ContentPresenter Content="{TemplateBinding Content}"
+                                      Background="Transparent"
+                                      HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                      VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+    </Style>
+    <Style Selector="Button.sidebar-btn:pointerover">
+        <Setter Property="Background" Value="Transparent"/>
+    </Style>
+    <Style Selector="Button.sidebar-btn:pointerover /template/ Border#Root">
+        <Setter Property="Background" Value="{DynamicResource ThemeCardHeaderBrush}"/>
+    </Style>
+    <Style Selector="Button.sidebar-btn:pressed /template/ Border#Root">
+        <Setter Property="Background" Value="{DynamicResource SystemControlHighlightListAccentLowBrush}"/>
+    </Style>
+    <Style Selector="Button.sidebar-btn.active /template/ Border#Root">
+        <Setter Property="BorderBrush" Value="{DynamicResource AccentLineBrush}"/>
+        <Setter Property="Background" Value="{DynamicResource SystemControlHighlightListAccentLowBrush}"/>
+    </Style>
+    <Style Selector="Button.sidebar-btn.active:pointerover /template/ Border#Root">
+        <Setter Property="Background" Value="{DynamicResource SystemControlHighlightListAccentMediumBrush}"/>
+    </Style>
+    <Style Selector="Button.sidebar-btn Path">
+        <Setter Property="Fill" Value="#C1C9CC"/>
+    </Style>
+    <Style Selector="Button.sidebar-btn:pointerover Path">
+        <Setter Property="Fill" Value="{DynamicResource AccentBrush}"/>
+    </Style>
+    <Style Selector="Button.sidebar-btn.active Path">
+        <Setter Property="Fill" Value="{DynamicResource AccentBrightBrush}"/>
+    </Style>
+    <Style Selector="Button.sidebar-btn TextBlock">
+        <Setter Property="Foreground" Value="#C1C9CC"/>
+        <Setter Property="FontSize" Value="13"/>
+    </Style>
+    <Style Selector="Button.sidebar-btn:pointerover TextBlock">
+        <Setter Property="Foreground" Value="#F6F6F8"/>
+    </Style>
+    <Style Selector="Button.sidebar-btn.active TextBlock">
+        <Setter Property="Foreground" Value="{DynamicResource AccentBrightBrush}"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+    </Style>
+
+    <!-- Shared action button template -->
+    <Style Selector="Button.primary-btn, Button.danger-btn, Button.quiet-danger-btn, Button.gradient-btn">
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Padding" Value="14,7"/>
+        <Setter Property="FontWeight" Value="Medium"/>
+        <Setter Property="FontSize" Value="13"/>
+        <Setter Property="HorizontalContentAlignment" Value="Center"/>
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border Name="Root" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="1" CornerRadius="9" Padding="{TemplateBinding Padding}">
+                    <Border.Transitions>
+                        <Transitions>
+                            <BrushTransition Property="Background" Duration="0:0:0.12"/>
+                            <BrushTransition Property="BorderBrush" Duration="0:0:0.12"/>
+                        </Transitions>
+                    </Border.Transitions>
+                    <ContentPresenter Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}"
+                                      Foreground="{TemplateBinding Foreground}" FontWeight="{TemplateBinding FontWeight}"
+                                      HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="Center"/>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+    </Style>
+    <Style Selector="Button.primary-btn">
+        <Setter Property="Background" Value="{DynamicResource AccentSoftBrush}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource AccentLineBrush}"/>
+        <Setter Property="Foreground" Value="{DynamicResource AccentBrightBrush}"/>
+    </Style>
+    <Style Selector="Button.primary-btn:pointerover">
+        <Setter Property="Background" Value="{DynamicResource AccentBrush}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}"/>
+        <Setter Property="Foreground" Value="#0E1114"/>
+    </Style>
+    <Style Selector="Button.primary-btn:pressed">
+        <Setter Property="Background" Value="{DynamicResource AccentBrightBrush}"/>
+        <Setter Property="Foreground" Value="#0E1114"/>
+    </Style>
+    <Style Selector="Button.gradient-btn">
+        <Setter Property="Background" Value="{StaticResource AccentGradient}"/>
+        <Setter Property="BorderBrush" Value="Transparent"/>
+        <Setter Property="Foreground" Value="#0E1114"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Padding" Value="16,8"/>
+    </Style>
+    <Style Selector="Button.gradient-btn:pointerover">
+        <Setter Property="Opacity" Value="0.9"/>
+    </Style>
+    <Style Selector="Button.gradient-btn:pressed">
+        <Setter Property="Opacity" Value="0.78"/>
+    </Style>
+    <Style Selector="Button.danger-btn">
+        <Setter Property="Background" Value="#421F35"/>
+        <Setter Property="BorderBrush" Value="#783653"/>
+        <Setter Property="Foreground" Value="#FF93A4"/>
+    </Style>
+    <Style Selector="Button.quiet-danger-btn">
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="BorderBrush" Value="#42FFFFFF"/>
+        <Setter Property="Foreground" Value="{DynamicResource ThemeTextSecondaryBrush}"/>
+        <Setter Property="Padding" Value="12,5"/>
+        <Setter Property="FontSize" Value="12"/>
+    </Style>
+    <Style Selector="Button.danger-btn:pointerover, Button.quiet-danger-btn:pointerover">
+        <Setter Property="Background" Value="#B8273D"/>
+        <Setter Property="BorderBrush" Value="#DD4054"/>
+        <Setter Property="Foreground" Value="White"/>
+    </Style>
+    <Style Selector="Button.danger-btn:pressed, Button.quiet-danger-btn:pressed">
+        <Setter Property="Background" Value="#982034"/>
+    </Style>
+    <Style Selector="Button:disabled /template/ Border#Root">
+        <Setter Property="Opacity" Value="0.5"/>
+    </Style>
+    <Style Selector="Button:focus-visible /template/ Border#Root">
+        <Setter Property="BorderBrush" Value="{DynamicResource AccentBrightBrush}"/>
+    </Style>
+
+    <Style Selector="TextBlock.page-title">
+        <Setter Property="Foreground" Value="{DynamicResource ThemeTextPrimaryBrush}"/>
+        <Setter Property="FontSize" Value="22"/>
+        <Setter Property="FontWeight" Value="Bold"/>
+    </Style>
+    <Style Selector="TextBlock.empty-state">
+        <Setter Property="Foreground" Value="{DynamicResource ThemeTextSecondaryBrush}"/>
+        <Setter Property="FontSize" Value="14"/>
+        <Setter Property="HorizontalAlignment" Value="Center"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
+        <Setter Property="TextAlignment" Value="Center"/>
+        <Setter Property="TextWrapping" Value="Wrap"/>
+    </Style>
+    <Style Selector="Border.card">
+        <Setter Property="Background" Value="{DynamicResource ThemeCardBackgroundBrush}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource ThemeCardBorderBrush}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="CornerRadius" Value="12"/>
+        <Setter Property="Padding" Value="18,16"/>
+    </Style>
+
+    <!-- ==== NAV COUNT BADGE ==== -->
+    <Style Selector="Border.nav-badge">
+        <Setter Property="Background" Value="{DynamicResource AccentBrush}"/>
+        <Setter Property="CornerRadius" Value="9"/>
+        <Setter Property="MinWidth" Value="20"/>
+        <Setter Property="Padding" Value="6,1"/>
+    </Style>
+    <Style Selector="Button.sidebar-btn Border.nav-badge TextBlock">
+        <Setter Property="Foreground" Value="#0E1114"/>
+        <Setter Property="FontSize" Value="12"/>
+        <Setter Property="FontWeight" Value="Bold"/>
+        <Setter Property="HorizontalAlignment" Value="Center"/>
+    </Style>
+
+    <!-- ==== COLLAPSE TOGGLE BUTTON ==== -->
+    <Style Selector="Button.collapse-btn">
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="Padding" Value="0"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="Template">
+            <ControlTemplate>
+                <ContentPresenter Content="{TemplateBinding Content}"
+                                  HorizontalAlignment="Left" VerticalAlignment="Center"/>
+            </ControlTemplate>
+        </Setter>
+    </Style>
+
+    <!-- ==== INPUT FIELDS ==== -->
+    <Style Selector="TextBox, ComboBox">
+        <Setter Property="Background" Value="{DynamicResource ThemeInsetBrush}"/>
+        <Setter Property="Foreground" Value="{DynamicResource ThemeTextPrimaryBrush}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource ThemeCardBorderBrush}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="CornerRadius" Value="9"/>
+    </Style>
+    <Style Selector="TextBox">
+        <Setter Property="SelectionBrush" Value="{DynamicResource SelectionBrush}"/>
+    </Style>
+    <Style Selector="TextBox:focus /template/ Border#PART_BorderElement">
+        <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}"/>
+    </Style>
+    <Style Selector="TextBox:disabled /template/ Border#PART_BorderElement">
+        <Setter Property="Background" Value="{DynamicResource ThemeInsetBrush}"/>
+        <Setter Property="BorderBrush" Value="#32FFFFFF"/>
+    </Style>
+
+    <Style Selector="ComboBox[IsDropDownOpen=True] /template/ Border#PopupBorder">
+        <Setter Property="Background" Value="{DynamicResource ThemePopupBrush}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource ThemeCardBorderBrush}"/>
+        <Setter Property="CornerRadius" Value="9"/>
+    </Style>
+    <Style Selector="ComboBoxItem">
+        <Setter Property="Margin" Value="4,0"/>
+        <Setter Property="Padding" Value="7,6"/>
+        <Setter Property="CornerRadius" Value="6"/>
+    </Style>
+    <Style Selector="ComboBoxItem:selected /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="{DynamicResource SystemControlHighlightListAccentMediumBrush}"/>
+    </Style>
+
+    <!-- ==== LISTBOX & LISTBOX ITEMS ==== -->
+    <Style Selector="ListBox">
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="Padding" Value="0"/>
+        <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled"/>
+    </Style>
+    <Style Selector="ListBoxItem">
+        <Setter Property="Background" Value="{DynamicResource ThemeInsetBrush}"/>
+        <Setter Property="BorderBrush" Value="#29FFFFFF"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="CornerRadius" Value="9"/>
+        <Setter Property="FocusAdorner">
+            <Template>
+                <Border CornerRadius="9" BorderThickness="2" BorderBrush="{DynamicResource AccentBrightBrush}"/>
+            </Template>
+        </Setter>
+        <Setter Property="Margin" Value="0,0,0,6"/>
+        <Setter Property="Padding" Value="12,10"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Template">
+            <ControlTemplate>
+                <!-- Paint every state on one rounded surface, including the padding. -->
+                <ContentPresenter Name="PART_ContentPresenter"
+                                  Background="{TemplateBinding Background}"
+                                  BorderBrush="{TemplateBinding BorderBrush}"
+                                  BorderThickness="{TemplateBinding BorderThickness}"
+                                  CornerRadius="{TemplateBinding CornerRadius}"
+                                  Padding="{TemplateBinding Padding}"
+                                  Content="{TemplateBinding Content}"
+                                  ContentTemplate="{TemplateBinding ContentTemplate}"
+                                  HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                  VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"/>
+            </ControlTemplate>
+        </Setter>
+    </Style>
+
+    <Style Selector="ListBoxItem:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="{DynamicResource ThemeCardHeaderBrush}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}"/>
+    </Style>
+    <Style Selector="ListBoxItem:selected /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="{DynamicResource SystemControlHighlightListAccentLowBrush}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}"/>
+    </Style>
+    <Style Selector="ListBoxItem:selected:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="{DynamicResource SystemControlHighlightListAccentMediumBrush}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource AccentBrightBrush}"/>
+    </Style>
+    <Style Selector="ListBoxItem:pressed /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="{DynamicResource SystemControlHighlightListAccentMediumBrush}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource AccentBrightBrush}"/>
+    </Style>
+    <Style Selector="ListBoxItem:selected:pressed /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="{DynamicResource SystemControlHighlightListAccentHighBrush}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource AccentBrightBrush}"/>
+    </Style>
+
+    <!-- ==== VIRTUALIZED ROW LIST ==== -->
+    <Style Selector="ItemsControl.virtual-list">
+        <Setter Property="ItemsPanel">
+            <ItemsPanelTemplate>
+                <VirtualizingStackPanel/>
+            </ItemsPanelTemplate>
+        </Setter>
+        <Setter Property="Template">
+            <ControlTemplate>
+                <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+                    <ItemsPresenter Name="PART_ItemsPresenter" ItemsPanel="{TemplateBinding ItemsPanel}" Margin="{TemplateBinding Padding}"/>
+                </ScrollViewer>
+            </ControlTemplate>
+        </Setter>
+    </Style>
+
+    <!-- ==== VALIDATION BORDERS ==== -->
+    <Style Selector="Border.valid">
+        <Setter Property="Background" Value="#153438"/>
+        <Setter Property="BorderBrush" Value="#32665F"/>
+        <Setter Property="BorderThickness" Value="1"/>
+    </Style>
+    <Style Selector="Border.invalid">
+        <Setter Property="Background" Value="#421F35"/>
+        <Setter Property="BorderBrush" Value="#783653"/>
+        <Setter Property="BorderThickness" Value="1"/>
+    </Style>
+
+    <!-- ==== INSTALLED BADGE ==== -->
+    <Style Selector="Border.installed-badge">
+        <Setter Property="Background" Value="#153438"/>
+        <Setter Property="BorderBrush" Value="#32665F"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="CornerRadius" Value="9"/>
+        <Setter Property="Padding" Value="14,6"/>
+    </Style>
+    <Style Selector="Border.installed-badge TextBlock">
+        <Setter Property="Foreground" Value="#80EAC7"/>
+        <Setter Property="FontWeight" Value="Medium"/>
+        <Setter Property="FontSize" Value="12"/>
+        <Setter Property="HorizontalAlignment" Value="Center"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+
+    <!-- ==== TOAST ==== -->
+    <Style Selector="Border.toast">
+        <Setter Property="Background" Value="#153438"/>
+        <Setter Property="BorderBrush" Value="#32665F"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="CornerRadius" Value="8"/>
+        <Setter Property="Padding" Value="16,10"/>
+        <Setter Property="BoxShadow" Value="0 4 16 0 #80000000"/>
+    </Style>
+
+    <!-- ==== ERROR BANNER ==== -->
+    <Style Selector="Border.error-banner">
+        <Setter Property="Background" Value="#421F35"/>
+        <Setter Property="BorderBrush" Value="#783653"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="CornerRadius" Value="9"/>
+        <Setter Property="Padding" Value="14,10"/>
+    </Style>
+
+</Styles>

@@ -1,0 +1,101 @@
+<!-- SDK packages each Unity version needs, and its External Tools paths -->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:SdkManagerForAndroid.ViewModels"
+             xmlns:models="using:SdkManagerForAndroid.Models"
+             xmlns:tabs="using:SdkManagerForAndroid.Views.Tabs"
+             x:Class="SdkManagerForAndroid.Views.Tabs.UnityTab"
+             x:DataType="vm:MainWindowViewModel">
+    <Grid RowDefinitions="Auto, Auto, *">
+        <StackPanel Grid.Row="0" Spacing="4">
+            <TextBlock Text="Unity Compatibility Check" Classes="page-title"/>
+            <WrapPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <TextBlock Text="Checks installed packages against the requirements from the " Foreground="{DynamicResource ThemeTextSecondaryBrush}" FontSize="12" VerticalAlignment="Center"/>
+                <Button Command="{Binding OpenUnityDocsCommand}" Classes="collapse-btn" VerticalAlignment="Center" Cursor="Hand" Padding="0" Margin="0" ToolTip.Tip="Open Unity Manual in default browser">
+                    <TextBlock Text="Unity 6 documentation ↗" Foreground="{DynamicResource AccentHoverBrush}" TextDecorations="Underline" FontSize="12" FontWeight="SemiBold"/>
+                </Button>
+            </WrapPanel>
+        </StackPanel>
+        <CheckBox Grid.Row="1" Margin="0,12,0,8" Content="Only my Unity versions" IsChecked="{Binding ShowOnlyInstalledUnity}"
+                  IsVisible="{Binding HasDetectedEditors}" Foreground="{DynamicResource ThemeTextSecondaryBrush}" FontSize="12"/>
+
+        <ScrollViewer Grid.Row="2">
+            <ItemsControl ItemsSource="{Binding VisibleUnityStatuses}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate DataType="models:UnityVersionStatus">
+                        <Border Classes="card" Margin="0,0,12,12">
+                            <StackPanel Spacing="12">
+                                <!-- Version Header -->
+                                <Grid ColumnDefinitions="*, Auto">
+                                    <StackPanel Grid.Column="0" Spacing="2">
+                                        <TextBlock Text="{Binding UnityVersion}" FontWeight="Bold" Foreground="{DynamicResource ThemeTextPrimaryBrush}" FontSize="15"/>
+                                        <TextBlock Text="{Binding InstalledEditorsText}" IsVisible="{Binding HasInstalledEditors}" Foreground="{DynamicResource ThemeTextSecondaryBrush}" FontSize="12" TextWrapping="Wrap"/>
+                                    </StackPanel>
+                                    <!-- Status badges and actions -->
+                                    <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                                        <Button Content="Install All Missing"
+                                                Command="{Binding $parent[tabs:UnityTab].((vm:MainWindowViewModel)DataContext).InstallAllUnityToolsCommand}"
+                                                CommandParameter="{Binding}"
+                                                IsVisible="{Binding CanInstallAllMissing}"
+                                                Classes="gradient-btn" FontSize="12"/>
+                                        <Button Content="Copy Paths"
+                                                Command="{Binding $parent[tabs:UnityTab].((vm:MainWindowViewModel)DataContext).CopyUnityPathsCommand}"
+                                                CommandParameter="{Binding}" Classes="primary-btn" FontSize="12"
+                                                ToolTip.Tip="Copy SDK and NDK paths for this Unity version"/>
+                                        <Button Content="Set Active"
+                                                Command="{Binding $parent[tabs:UnityTab].((vm:MainWindowViewModel)DataContext).ConfigureUnityExternalToolsCommand}"
+                                                CommandParameter="{Binding}"
+                                                IsVisible="{Binding CanSetActive}"
+                                                Classes="primary-btn" FontSize="12"
+                                                ToolTip.Tip="Point Unity's Preferences and your environment variables at this SDK and the NDK this Unity version needs"/>
+                                        <Border Classes="installed-badge" IsVisible="{Binding IsActive}" ToolTip.Tip="Unity's Preferences already use this SDK and NDK">
+                                            <TextBlock Text="Active in Unity"/>
+                                        </Border>
+                                        <Border CornerRadius="6" Padding="10,5" VerticalAlignment="Center" Background="{Binding OverallStatusKind, Converter={x:Static vm:PaletteConverter.UnityStatus}}">
+                                            <TextBlock Text="{Binding OverallStatusText}" Foreground="#0E1114" FontWeight="Bold" FontSize="12"/>
+                                        </Border>
+                                    </StackPanel>
+                                </Grid>
+
+                                <!-- Divider -->
+                                <Border Height="1" Background="{DynamicResource ThemeCardBorderBrush}"/>
+
+                                <Grid ColumnDefinitions="190,104,112,*">
+                                    <TextBlock Text="Tool" Foreground="{DynamicResource ThemeTextMutedBrush}" FontSize="12"/>
+                                    <TextBlock Grid.Column="1" Text="Required" Foreground="{DynamicResource ThemeTextMutedBrush}" FontSize="12"/>
+                                    <TextBlock Grid.Column="2" Text="Installed" Foreground="{DynamicResource ThemeTextMutedBrush}" FontSize="12"/>
+                                    <TextBlock Grid.Column="3" Text="Status" Foreground="{DynamicResource ThemeTextMutedBrush}" FontSize="12"/>
+                                </Grid>
+                                <ItemsControl ItemsSource="{Binding Tools}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate DataType="models:UnityToolStatus">
+                                            <Grid ColumnDefinitions="24,166,104,112,*,Auto" Margin="0,4">
+                                                <!-- Status icon -->
+                                                <Border Grid.Column="0" Width="20" Height="20" CornerRadius="10" Background="{Binding StatusKind, Converter={x:Static vm:PaletteConverter.UnityStatus}}" VerticalAlignment="Center" HorizontalAlignment="Center">
+                                                    <TextBlock Text="{Binding StatusIcon}" Foreground="#0E1114" FontSize="12" FontWeight="Bold"
+                                                               HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                </Border>
+                                                <!-- Tool name -->
+                                                <TextBlock Grid.Column="1" Text="{Binding ToolName}" Foreground="{DynamicResource ThemeTextPrimaryBrush}" FontSize="13" VerticalAlignment="Center" Margin="12,0,0,0" FontWeight="SemiBold"/>
+                                                <TextBlock Grid.Column="2" Text="{Binding RequiredVersion}" Foreground="{DynamicResource ThemeTextSecondaryBrush}" FontSize="12" VerticalAlignment="Center" TextWrapping="Wrap"/>
+                                                <TextBlock Grid.Column="3" Text="{Binding InstalledVersionDisplay}" Foreground="{Binding StatusKind, Converter={x:Static vm:PaletteConverter.UnityStatus}}" FontSize="12" VerticalAlignment="Center" TextWrapping="Wrap"/>
+                                                <TextBlock Grid.Column="4" Text="{Binding StatusText}" TextWrapping="Wrap" Foreground="{Binding StatusKind, Converter={x:Static vm:PaletteConverter.UnityStatus}}" FontSize="12"
+                                                           VerticalAlignment="Center" FontWeight="Medium" Margin="0,0,12,0"/>
+                                                <!-- Install / Fix Button -->
+                                                <Button Grid.Column="5" Content="{Binding ActionButtonText}"
+                                                        Command="{Binding $parent[tabs:UnityTab].((vm:MainWindowViewModel)DataContext).InstallUnityToolCommand}"
+                                                        CommandParameter="{Binding}"
+                                                        IsVisible="{Binding CanInstall}"
+                                                        Classes="primary-btn" Padding="12,4" FontSize="12" VerticalAlignment="Center"/>
+                                            </Grid>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+    </Grid>
+</UserControl>
